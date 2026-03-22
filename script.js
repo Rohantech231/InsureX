@@ -43,6 +43,25 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
+    const showRegister = document.getElementById('show-register');
+    const showLogin = document.getElementById('show-login');
+    const userForm = document.getElementById('user-form');
+    const registerForm = document.getElementById('register-form');
+
+    if (showRegister && showLogin && userForm && registerForm) {
+        showRegister.addEventListener('click', (e) => {
+            e.preventDefault();
+            userForm.classList.remove('active');
+            registerForm.classList.add('active');
+        });
+
+        showLogin.addEventListener('click', (e) => {
+            e.preventDefault();
+            registerForm.classList.remove('active');
+            userForm.classList.add('active');
+        });
+    }
+
     // Handle resize to keep indicator aligned
     window.addEventListener('resize', () => {
         const activeTab = document.querySelector('.tab.active');
@@ -151,16 +170,12 @@ function handleUserSubmit(e) {
     setTimeout(() => {
         btn.classList.remove('loading');
         
-        // Mock error state on submit for demo purposes
-        shakeForm('user-form');
-        
         if (!emailInput.value.includes('@')) {
+            shakeForm('user-form');
             emailInput.closest('.input-group').classList.add('is-error');
         } else {
-            // General error if email passes basic check
-            emailInput.closest('.input-group').classList.add('is-error');
-            const errorMsg = emailInput.closest('.input-group').querySelector('.error-msg');
-            if(errorMsg) errorMsg.textContent = "Invalid credentials. Please try again.";
+            // Mock Success
+            window.location.href = 'user.html';
         }
         
     }, 600); // 600ms delay to see spinner
@@ -168,16 +183,63 @@ function handleUserSubmit(e) {
     return false;
 }
 
-function handleAdminSubmit(e) {
+function handleRegisterSubmit(e) {
     e.preventDefault();
-    const btn = document.getElementById('admin-btn');
+    const btn = document.getElementById('register-btn');
+    const form = e.target;
+    const emailInput = form.querySelector('#reg-email');
     
     btn.classList.add('loading');
     
     setTimeout(() => {
         btn.classList.remove('loading');
-        // Admin mock error
-        shakeForm('admin-form');
+        
+        if (!emailInput.value.includes('@')) {
+            shakeForm('register-form');
+            emailInput.closest('.input-group').classList.add('is-error');
+        } else {
+            // Mock Success -> create account and auto-login
+            window.location.href = 'user.html?new=1';
+        }
+    }, 600);
+    
+    return false;
+}
+
+function handleAdminSubmit(e) {
+    e.preventDefault();
+    const btn = document.getElementById('admin-btn');
+    const form = e.target;
+    const adminId = form.querySelector('#admin-id').value;
+    const password = form.querySelector('#admin-password').value;
+    const otpInputs = form.querySelectorAll('.otp-box');
+    const otp = Array.from(otpInputs).map(input => input.value).join('');
+    
+    btn.classList.add('loading');
+    
+    setTimeout(() => {
+        btn.classList.remove('loading');
+        
+        // Mock validation: check for demo credentials
+        if (adminId === 'admin' && password === 'password' && otp === '123456') {
+            // Success: redirect
+            window.location.href = 'admin.html';
+        } else {
+            // Error
+            shakeForm('admin-form');
+            // Mark fields as error if needed
+            if (adminId !== 'admin') {
+                form.querySelector('#admin-id').closest('.input-group').classList.add('is-error');
+            }
+            if (password !== 'password') {
+                form.querySelector('#admin-password').closest('.input-group').classList.add('is-error');
+            }
+            if (otp !== '123456') {
+                // Mark OTP container as error
+                const otpContainer = form.querySelector('.otp-container');
+                otpContainer.classList.add('is-error');
+            }
+        }
     }, 600);
     
     return false;

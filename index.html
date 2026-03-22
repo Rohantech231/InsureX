@@ -108,7 +108,66 @@
                         </button>
 
                         <div class="bottom-link">
-                            Don't have an account? <a href="#">Register &rarr;</a>
+                            Don't have an account? <a href="#" id="show-register">Register &rarr;</a>
+                        </div>
+                    </form>
+                </div>
+
+                    <!-- Register Form -->
+                    <div id="register-form" class="form-content">
+                    <div class="form-header">
+                        <h2>Create Account</h2>
+                        <p>Sign up to secure your vehicles</p>
+                    </div>
+
+                    <form class="actual-form" id="register-user" novalidate onsubmit="return handleRegisterSubmit(event)">
+                        <div class="input-group">
+                            <label for="reg-name">Full Name</label>
+                            <div class="input-wrapper">
+                                <svg class="input-icon left" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle>
+                                </svg>
+                                <input type="text" id="reg-name" placeholder="John Doe" required>
+                            </div>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="reg-email">Email Address</label>
+                            <div class="input-wrapper">
+                                <svg class="input-icon left" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                                    <polyline points="22,6 12,13 2,6"></polyline>
+                                </svg>
+                                <input type="email" id="reg-email" placeholder="you@example.com" required>
+                            </div>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="reg-password">Password</label>
+                            <div class="input-wrapper">
+                                <svg class="input-icon left" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                                    <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                                </svg>
+                                <input type="password" id="reg-password" placeholder="••••••••" required>
+                                <button type="button" class="input-icon right toggle-pwd" tabindex="-1">
+                                    <svg class="eye-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                        <circle cx="12" cy="12" r="3"></circle>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div style="margin-top: 24px;"></div>
+
+                        <button type="submit" class="btn-primary" id="register-btn">
+                            <span class="btn-text">Sign Up</span>
+                            <div class="spinner"></div>
+                        </button>
+
+                        <div class="bottom-link" style="margin-top: 16px;">
+                            Already have an account? <a href="#" id="show-login">Log In &rarr;</a>
                         </div>
                     </form>
                 </div>
